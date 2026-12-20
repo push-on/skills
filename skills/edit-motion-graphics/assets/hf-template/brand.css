@@ -1,0 +1,9 @@
+/* Written from grade/palette.json at setup; edit there and re-run setup_hf.py --brand. */
+:root {
+  --ground: #0b0b0b;
+  --ink: #ebebeb;
+  --accent: #ff3434;
+  --muted: #8a8a8a;
+}
+/* Fonts live in assets/fonts/ (copied at setup, never fetched). Declare every face the page uses. */
+/* @font-face { font-family: "HN"; src: url("assets/fonts/HelveticaNeue-Medium.otf"); font-weight: 500; } */
