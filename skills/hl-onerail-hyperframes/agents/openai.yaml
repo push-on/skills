@@ -1,0 +1,4 @@
+interface:
+  display_name: "HL OneRail HyperFrames"
+  short_description: "Build Houlihan Lokey interview graphics and article inserts"
+  default_prompt: "Use $hl-onerail-hyperframes to build a speech-timed 4K graphic for the HL OneRail interview."

@@ -1,0 +1,92 @@
+<h2 class="sr-only">Video edit pipeline progress tree: stages unlock left to right; finished stages glow, the current stage pulses, future stages are locked.</h2>
+<style>
+.pt-top{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text-secondary);padding:.25rem 0 .5rem}
+.pt-bar{flex:1;height:6px;border-radius:3px;background:var(--bg-neutral);overflow:hidden}
+.pt-fill{height:100%;width:0;background:#EF9F27;border-radius:3px;transition:width 1.2s ease-out}
+.nd{cursor:pointer}
+.nd .hx{transition:stroke-width .2s}
+.nd.sel .hx{stroke-width:3}
+.ic{width:56px;height:56px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.pt-panel{display:flex;align-items:center;gap:12px;border:0.5px solid var(--border);border-radius:12px;padding:10px 14px;margin-top:6px;min-height:44px;font-size:13px;color:var(--text-secondary)}
+.pt-panel i{font-size:22px;color:var(--text-primary)}
+.pt-name{color:var(--text-primary);font-weight:500}
+.pill{font-size:11px;padding:2px 8px;border-radius:10px;border:0.5px solid var(--border)}
+.pt-btn{margin-left:auto;font-size:13px;padding:6px 12px;border-radius:var(--radius);border:0.5px solid var(--border-strong);background:transparent;color:var(--text-primary);cursor:pointer}
+.pt-btn:disabled{opacity:.4;cursor:default}
+@media (prefers-reduced-motion: no-preference){
+.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d);transform-box:fill-box;transform-origin:center}
+.draw{animation:draw .35s ease-out forwards;animation-delay:var(--d)}
+.flow{stroke-dasharray:3 9;animation:fl .9s linear infinite,fadein .4s both;animation-delay:0s,var(--d)}
+.glow{animation:gl 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+}
+@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fl{to{stroke-dashoffset:-24}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes gl{0%,100%{opacity:.15;transform:scale(1)}50%{opacity:.7;transform:scale(1.18)}}
+</style>
+<div class="pt-top"><i class="ti ti-trophy" aria-hidden="true"></i><span id="pt-lvl">Pipeline</span><div class="pt-bar"><div class="pt-fill" id="pt-fill"></div></div><span id="pt-cnt"></span></div>
+<svg id="pt" width="100%" viewBox="0 0 780 370" role="img"><title>Pipeline progress tree</title><desc>Setup, organize, understand, rough cut, then color, motion and sound in parallel, review, versions and export.</desc><g id="pt-e"></g><g id="pt-n"></g></svg>
+<div class="pt-panel" id="pt-panel"><i class="ti ti-hand-click" aria-hidden="true"></i><span>Tap a node</span></div>
+<script>
+const STATE = {setup:"active",organize:"locked",understand:"locked",roughcut:"locked",grade:"locked",motion:"locked",sound:"locked",review:"locked",versions:"locked",export:"locked",other:"locked"};
+const LANE = {main:"#EF9F27",audio:"#1D9E75",picture:"#7F77DD",motion:"#D4537E",you:"#D85A30"};
+const N = [
+ {id:"setup",x:45,y:180,ic:"ti-tool",t:"Setup",l:"main",d:"Tools, transcriber, review app",you:1},
+ {id:"organize",x:130,y:180,ic:"ti-folders",t:"Organize",l:"main",d:"Sort footage & files"},
+ {id:"understand",x:218,y:180,ic:"ti-bulb",t:"Understand",l:"main",d:"Topic, takes, references",you:1},
+ {id:"other",x:218,y:310,ic:"ti-movie",t:"No talking head",l:"main",d:"Montage / event: cut to music"},
+ {id:"roughcut",x:310,y:180,ic:"ti-cut",t:"Rough cut",l:"main",d:"Best takes, invisible cuts"},
+ {id:"grade",x:410,y:70,ic:"ti-palette",t:"Color",l:"picture",d:"Log to 709, match your look"},
+ {id:"motion",x:410,y:180,ic:"ti-sparkles",t:"Motion",l:"motion",d:"Captions, graphics, transitions"},
+ {id:"sound",x:410,y:290,ic:"ti-wave-sine",t:"Sound",l:"audio",d:"Music, ducking, SFX, -14 LUFS"},
+ {id:"review",x:515,y:180,ic:"ti-message-circle",t:"Review",l:"you",d:"You comment, Claude fixes",you:1},
+ {id:"versions",x:615,y:180,ic:"ti-device-mobile",t:"Versions",l:"main",d:"Endings, 9:16 redesign"},
+ {id:"export",x:715,y:180,ic:"ti-file-export",t:"Export",l:"main",d:"Finals to 03 Export"}
+];
+const E = [["setup","organize"],["organize","understand"],["understand","roughcut"],["understand","other"],["roughcut","grade"],["roughcut","motion"],["roughcut","sound"],["other","motion"],["grade","review"],["motion","review"],["sound","review"],["review","versions"],["versions","export"]];
+const ORDER = ["setup","organize","understand","roughcut","grade","motion","sound","review","versions","export","other"];
+const ns = "http://www.w3.org/2000/svg", by = Object.fromEntries(N.map(n => [n.id, n]));
+const st = id => STATE[id] || "locked";
+const hex = (x, y, r) => [...Array(6)].map((_, i) => { const a = Math.PI / 3 * i + Math.PI / 6; return (x + r * Math.cos(a)).toFixed(1) + "," + (y + r * Math.sin(a)).toFixed(1); }).join(" ");
+const delay = id => { const i = ORDER.filter(o => st(o) !== "locked").indexOf(id); return (i < 0 ? ORDER.length : i) * 0.28; };
+const el = (tag, attrs, parent) => { const e = document.createElementNS(ns, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; };
+const eg = document.getElementById("pt-e"), ng = document.getElementById("pt-n");
+E.forEach(([a, b]) => {
+  const A = by[a], B = by[b], mx = (A.x + B.x) / 2;
+  const d = A.y === B.y ? `M${A.x + 30} ${A.y} L${B.x - 30} ${B.y}` : A.x === B.x ? `M${A.x} ${A.y + 30} L${B.x} ${B.y - 30}` : `M${A.x + 26} ${A.y} C${mx} ${A.y} ${mx} ${B.y} ${B.x - 26} ${B.y}`;
+  const s = st(a) === "done" && st(b) === "done" ? "done" : st(a) === "done" && st(b) === "active" ? "charge" : "locked";
+  const col = s === "locked" ? "var(--border-strong)" : LANE[B.l === "you" ? A.l : B.l];
+  if (s === "locked") { el("path", {d, fill: "none", stroke: col, "stroke-width": 1, "stroke-dasharray": "3 5"}, eg); return; }
+  const p = el("path", {d, fill: "none", stroke: col, "stroke-width": s === "done" ? 3 : 2, "stroke-linecap": "round", opacity: s === "done" ? 0.9 : 0.6}, eg);
+  const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p.classList.add("draw"); p.style.setProperty("--d", (delay(b) - 0.15) + "s");
+  if (!matchMedia("(prefers-reduced-motion: no-preference)").matches) p.style.strokeDashoffset = 0;
+  const f = el("path", {d, fill: "none", stroke: "#fff", "stroke-width": 1.5, "stroke-linecap": "round", opacity: 0.8, class: "flow"}, eg); f.style.setProperty("--d", (delay(b) + 0.3) + "s");
+});
+let sel = null;
+N.forEach(n => {
+  const s = st(n.id), col = LANE[n.l], g = el("g", {class: "nd pop", tabindex: 0, role: "button", "aria-label": n.t + " " + s}, ng);
+  g.style.setProperty("--d", delay(n.id) + "s");
+  if (s === "active") el("polygon", {points: hex(n.x, n.y, 36), fill: col, class: "glow"}, g);
+  el("polygon", {class: "hx", points: hex(n.x, n.y, 28), fill: s === "done" ? col : "transparent", stroke: s === "locked" ? "var(--border-strong)" : col, "stroke-width": s === "active" ? 2.5 : 1.2, "stroke-dasharray": s === "locked" ? "3 4" : "none", opacity: s === "locked" ? 0.55 : 1}, g);
+  const fo = el("foreignObject", {x: n.x - 28, y: n.y - 28, width: 56, height: 56}, g);
+  const dv = document.createElement("div"); dv.className = "ic";
+  dv.style.color = s === "done" ? "#fff" : s === "active" ? col : "var(--text-muted)";
+  dv.innerHTML = `<i class="ti ${s === "locked" ? "ti-lock" : n.ic}"></i>`; fo.appendChild(dv);
+  if (s === "done") { el("circle", {cx: n.x + 20, cy: n.y - 20, r: 8, fill: "#3B6D11", stroke: "var(--surface-2)", "stroke-width": 1.5}, g); el("path", {d: `M${n.x + 16.5} ${n.y - 20} l2.5 2.5 l4.5 -5`, fill: "none", stroke: "#fff", "stroke-width": 1.6, "stroke-linecap": "round"}, g); }
+  if (n.you) el("circle", {cx: n.x - 20, cy: n.y - 20, r: 5, fill: LANE.you, stroke: "var(--surface-2)", "stroke-width": 1.5}, g);
+  const tx = el("text", {x: n.x, y: n.y + 46, "text-anchor": "middle", class: "ts", opacity: s === "locked" ? 0.6 : 1}, g); tx.textContent = n.t;
+  const pick = () => { sel && sel.classList.remove("sel"); g.classList.add("sel"); sel = g; show(n, s); };
+  g.addEventListener("click", pick); g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+});
+function show(n, s) {
+  const p = document.getElementById("pt-panel"), col = LANE[n.l];
+  const lbl = {done: "done", active: "now", locked: "locked"}[s], act = {done: "Redo", active: "Run", locked: "Locked"}[s];
+  p.innerHTML = `<i class="ti ${n.ic}" aria-hidden="true" style="color:${s === "locked" ? "var(--text-muted)" : col}"></i><span class="pt-name">${n.t}</span><span class="pill">${lbl}</span><span>${n.d}</span><button class="pt-btn" ${s === "locked" ? "disabled" : ""}>${act}</button>`;
+  const b = p.querySelector("button"); if (s !== "locked") b.addEventListener("click", () => sendPrompt(`${act} pipeline stage: ${n.t}`));
+}
+const core = N.filter(n => !["other", "step2"].includes(n.id)), done = core.filter(n => st(n.id) === "done").length;
+document.getElementById("pt-cnt").textContent = done + " / " + core.length;
+setTimeout(() => document.getElementById("pt-fill").style.width = (100 * done / core.length) + "%", 150);
+const act0 = N.find(n => st(n.id) === "active"); if (act0) setTimeout(() => ng.querySelectorAll(".nd")[N.indexOf(act0)].dispatchEvent(new Event("click")), 2600);
+</script>

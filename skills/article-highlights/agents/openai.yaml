@@ -1,0 +1,4 @@
+interface:
+  display_name: "Article Highlights"
+  short_description: "Direct brand-aware video inserts from real evidence"
+  default_prompt: "Use $article-highlights with this narration, brand guide and reference edit. Choose from my five reference sheets, verify the source and time the evidence to the voice."

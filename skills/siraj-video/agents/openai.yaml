@@ -1,0 +1,4 @@
+interface:
+  display_name: "Siraj Video"
+  short_description: "Edit Siraj episodes from two recordings to YouTube"
+  default_prompt: "Use $siraj-video to edit this camera video and screen recording into a finished Siraj episode. Keep the project editable and run final QC."

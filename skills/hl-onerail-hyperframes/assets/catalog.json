@@ -1,0 +1,68 @@
+{
+  "01": {
+    "title": "01 Digital coupons",
+    "frames": 180
+  },
+  "02": {
+    "title": "02 Carrier redundancy",
+    "frames": 196
+  },
+  "03": {
+    "title": "03 Last-mile delivery",
+    "frames": 266
+  },
+  "04": {
+    "title": "04 Two decisions",
+    "frames": 190
+  },
+  "05": {
+    "title": "05 Real-time routing",
+    "frames": 242
+  },
+  "06": {
+    "title": "06 Two teams",
+    "frames": 194
+  },
+  "07": {
+    "title": "07 Agentic pricing",
+    "frames": 209
+  },
+  "08": {
+    "title": "08 Pooling demand",
+    "frames": 197
+  },
+  "09": {
+    "title": "09 Store arrivals",
+    "frames": 282
+  },
+  "10": {
+    "title": "10 Dynamic fulfillment",
+    "frames": 190
+  },
+  "11": {
+    "title": "11 Local sponsorships",
+    "frames": 217
+  },
+  "12": {
+    "title": "12 Inventory placement",
+    "frames": 219
+  },
+  "13": {
+    "title": "13 Learning from delivery",
+    "frames": 185
+  },
+  "14": {
+    "title": "14 Price prediction",
+    "frames": 209
+  },
+  "15": {
+    "title": "15 SameDay Local",
+    "frames": 242
+  },
+  "W18": {
+    "frames": 136,
+    "mark_seconds": 1.05,
+    "delivery_frames": 144,
+    "title": "W18 Article highlight"
+  }
+}

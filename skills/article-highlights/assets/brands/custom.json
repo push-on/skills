@@ -1,0 +1,36 @@
+{
+  "extends": "neutral",
+  "name": "Project profile example",
+  "ground": "#F6F3EA",
+  "ink": "#202728",
+  "accent": "#B53328",
+  "highlight": "#F4C19D",
+  "face": "Newsreader, serif",
+  "credit_face": "Manrope, sans-serif",
+  "motion": "quiet",
+  "move_duration": 1.4,
+  "sweep": 0.53,
+  "by_intent": {
+    "compare": {
+      "layout": "compare",
+      "marker": "underline"
+    },
+    "condition": {
+      "layout": "clipping",
+      "marker": "circle",
+      "motion": "paper"
+    },
+    "headline": {
+      "layout": "page",
+      "marker": "underline"
+    },
+    "context": {
+      "layout": "page",
+      "marker": "none"
+    },
+    "steps": {
+      "layout": "steps",
+      "marker": "focus"
+    }
+  }
+}

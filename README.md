@@ -1,0 +1,20 @@
+# Push On skills
+
+[Open the illustrated guide](https://push-on.github.io/skills/) · [Download all four skills](https://push-on.github.io/skills/downloads/skills.zip)
+
+- [Video Edit Pipeline](skills/video-edit-pipeline) · [Download](https://push-on.github.io/skills/downloads/video-edit-pipeline.zip)
+- [Siraj Video](skills/siraj-video) · [Download](https://push-on.github.io/skills/downloads/siraj-video.zip)
+- [Article Highlights](skills/article-highlights) · [Download](https://push-on.github.io/skills/downloads/article-highlights.zip)
+- [HL / OneRail HyperFrames](skills/hl-onerail-hyperframes) · [Download](https://push-on.github.io/skills/downloads/hl-onerail-hyperframes.zip)
+
+## Installation
+
+Extract the ZIP and copy each desired folder containing SKILL.md to ~/.codex/skills/ or ~/.claude/skills/. Back up any existing copy first. Restart the assistant and ask it to list the installed skill. Read the individual setup instructions before rendering.
+
+For external skills, tools and MCP servers, choose **Copy prompt** and paste it into your coding assistant. Each prompt points to the upstream project or service. Some tools require an account, separate app, subscription or compatible host. The guide itself installs nothing.
+
+## Public editions
+
+Only the four custom skill folders are maintained here. The other tools remain with their authors. This is a public snapshot, with private client notes, media, publisher captures and proprietary fonts excluded. Article Highlights includes source links and shot notes in place of reference images. The HL layout kit uses system type and a generated pattern. Install GSAP separately as described in its tools guide. Supply your own licensed media and confirm usage rights. Project names identify workflow styles and do not imply endorsement.
+
+The site is served from docs. To refresh the ZIP files after editing the public folders, run `python package.py` from the repository root. Review changes before publishing. Keep credentials, client files and external skill folders out of the repository.
