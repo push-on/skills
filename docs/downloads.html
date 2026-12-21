@@ -119,7 +119,7 @@ a:hover,button:hover,summary:hover{color:var(--blue);background:#e9eeff}button:f
 .meter i:after{content:"";background:#3857de;width:10px;height:10px;position:absolute;right:-5px;border-radius:0 0 5px 5px}
 .pages,footer,nav,.actions,.install,.dialog-top,.tools{display:flex;align-items:center;gap:8px}
 .pages{padding-top:24px}.pages strong,footer strong{display:flex;align-items:center;gap:9px;font-size:21px;letter-spacing:-.04em;margin-right:auto}.logo{width:32px;height:32px}
-.pages [aria-current]{background:#e6ebff;color:#253fb0}#pause{font:700 16px/1 system-ui;background:#f0eee6;min-width:40px;padding:0}#pause:hover{background:#ffe585}
+.pages [aria-current]{background:#e6ebff;color:#253fb0}
 header{display:grid;grid-template-columns:58% 42%;align-items:center;margin:28px 0 38px}
 h1,h2,h3,p{margin:0;line-height:1.12;text-wrap:balance}
 h1{font-size:clamp(46px,6.6vw,82px);letter-spacing:-.04em;line-height:1.12}
@@ -170,8 +170,8 @@ textarea{resize:none;display:block;width:100%;background:none;border:0;outline:n
 .still *,.still *::backdrop{animation:none!important;transition:none!important}
 @media(max-width:1060px){body{padding:0 3%}section{grid-template-columns:28% 1fr;gap:3%}article{gap:11px;padding:16px}article button,article a{font-size:14px;padding:0 12px}.symbol{width:49px;height:49px;padding:10px}article:has(.actions>:nth-child(3)){flex-wrap:wrap}article:has(.actions>:nth-child(3)) .text{flex-basis:70%}article:has(.actions>:nth-child(3)) .actions{margin-left:60px}}
 @media(max-width:780px){body{padding:0 5%}.pages{gap:4px;padding-top:16px}.pages a{font-size:14px;padding:0 10px}.pages strong{font-size:18px;gap:5px}header{grid-template-columns:55% 45%;margin:34px 0}h1{font-size:clamp(37px,6.1vw,48px)}.install button,.primary{font-size:14px;min-height:43px;padding:0 13px}.install,.primary{margin-top:24px}main{gap:28px}section{display:block}.scene{position:relative;top:0;display:flex;align-items:center;justify-content:space-between;padding:4px 18px;margin-bottom:12px;text-align:left;border-radius:20px}.art{width:35%;max-width:172px;margin:0}.scene h2{font-size:25px}nav label{flex-basis:100%}nav{gap:4px}nav button{padding:0 10px;font-size:14px}footer{gap:4px}footer a{font-size:14px;padding:0 8px}}
-@media(max-width:600px){.pages strong{font-size:0;gap:0}.pages a{font-size:13px;padding:0 8px}.logo{width:29px}.pages #pause{min-width:34px;min-height:34px;font-size:13px}header{grid-template-columns:1fr;margin:19px 0 32px;text-align:center}.hero{grid-row:1;width:min(70%,285px);margin:0 auto 12px}h1{font-size:clamp(30px,9.6vw,54px)}.install{justify-content:center}article{flex-wrap:wrap;min-height:0;gap:10px;padding:13px 15px;border-radius:18px}article .text{flex-basis:70%}.actions,article:has(.actions>:nth-child(3)) .actions{margin:0 0 0 54px;justify-content:flex-start}.symbol{width:44px;height:44px;border-radius:13px;padding:8px}.scene h2{font-size:22px}.scene{padding:7px 14px}.art{width:40%}.text p{font-size:14px}.rows{gap:9px}.actions a,.actions button{padding:0 12px;min-height:39px}.actions a:not(.download){padding:0 6px}.actions{gap:7px}dialog{padding:14px}.dialog-top h2{font-size:21px}.dialog-top{margin-bottom:10px}textarea{font-size:16px}footer strong{flex-basis:100%}}
-@media(max-width:410px){.pages a{font-size:12px;padding:0 5px}#pause{padding:0}.pages{gap:3px}.actions,article:has(.actions>:nth-child(3)) .actions{margin-left:0}.actions a,.actions button,nav button{font-size:13px;padding:0 9px}.install button{font-size:13px}.install{gap:7px}.install button{padding:0 10px}.scene h2{font-size:20px}}
+@media(max-width:600px){.pages strong{font-size:0;gap:0}.pages a{font-size:13px;padding:0 8px}.logo{width:29px}header{grid-template-columns:1fr;margin:19px 0 32px;text-align:center}.hero{grid-row:1;width:min(70%,285px);margin:0 auto 12px}h1{font-size:clamp(30px,9.6vw,54px)}.install{justify-content:center}article{flex-wrap:wrap;min-height:0;gap:10px;padding:13px 15px;border-radius:18px}article .text{flex-basis:70%}.actions,article:has(.actions>:nth-child(3)) .actions{margin:0 0 0 54px;justify-content:flex-start}.symbol{width:44px;height:44px;border-radius:13px;padding:8px}.scene h2{font-size:22px}.scene{padding:7px 14px}.art{width:40%}.text p{font-size:14px}.rows{gap:9px}.actions a,.actions button{padding:0 12px;min-height:39px}.actions a:not(.download){padding:0 6px}.actions{gap:7px}dialog{padding:14px}.dialog-top h2{font-size:21px}.dialog-top{margin-bottom:10px}textarea{font-size:16px}footer strong{flex-basis:100%}}
+@media(max-width:410px){.pages a{font-size:12px;padding:0 5px}.pages{gap:3px}.actions,article:has(.actions>:nth-child(3)) .actions{margin-left:0}.actions a,.actions button,nav button{font-size:13px;padding:0 9px}.install button{font-size:13px}.install{gap:7px}.install button{padding:0 10px}.scene h2{font-size:20px}}
 @media(prefers-reduced-motion:reduce){*,*::backdrop{animation:none!important;transition:none!important}}
 
 .bit{pointer-events:none;width:7px;height:7px;border-radius:2px;z-index:11}
@@ -190,7 +190,7 @@ textarea{scrollbar-width:thin;scrollbar-color:#c1c4cf transparent}
 @keyframes wave{0%,100%{transform:scaleY(.3)}35%{transform:scaleY(1)}70%{transform:scaleY(.52)}}
 .still .wave:nth-child(even){transform:scaleY(.42)}
 .still .wave:nth-child(3n){transform:scaleY(.7)}
-</style><body><div class="meter" aria-hidden="true"><i></i></div><div class="pages" role="navigation" aria-label="Pages"><strong><svg class="logo" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path fill="#ffda54" d="M4 4h24v24H4z"/><path fill="#19223a" d="M12 10l10 6-10 6Z"/></svg>Push On</strong><a href="./">Editing prompts</a><a href="downloads.html" aria-current="page">Manual downloads</a><button id="pause" aria-label="Pause animation" title="Pause animation">Ⅱ</button></div><header><div><h1>Skill <span>library<svg class="underline" viewBox="0 0 300 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M5 19Q126 -2 295 16"/></svg></span></h1><a class="primary" href="downloads/skills.zip" download>↓ Download all 10 skills</a></div><svg class="hero" viewBox="0 0 486 288" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path fill="#e4ecff" stroke="none" d="M51 151C14 20 159-19 247 31S455 26 461 143S352 281 214 263 80 270 51 151Z"/>
+</style><body><div class="meter" aria-hidden="true"><i></i></div><div class="pages" role="navigation" aria-label="Pages"><strong><svg class="logo" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path fill="#ffda54" d="M4 4h24v24H4z"/><path fill="#19223a" d="M12 10l10 6-10 6Z"/></svg>Push On</strong><a href="./">Editing prompts</a><a href="downloads.html" aria-current="page">Manual downloads</a></div><header><div><h1>Skill <span>library<svg class="underline" viewBox="0 0 300 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M5 19Q126 -2 295 16"/></svg></span></h1><a class="primary" href="downloads/skills.zip" download>↓ Download all 10 skills</a></div><svg class="hero" viewBox="0 0 486 288" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path fill="#e4ecff" stroke="none" d="M51 151C14 20 159-19 247 31S455 26 461 143S352 281 214 263 80 270 51 151Z"/>
 <ellipse cx="254" cy="264" rx="189" ry="10" fill="#18223a" stroke="none" opacity=".14"/>
 <g transform="translate(124 35)">
 <rect x="6" y="7" width="296" height="197" rx="18" fill="currentColor"/>
@@ -299,7 +299,7 @@ for(const b of document.querySelectorAll('[data-copy]')){
  b.parentElement.querySelector('.read').onclick=()=>{edit(b);modalCopy.disabled=!field.value.trim()};
  b.onclick=()=>{if(drafts.has(b)&&!drafts.get(b).trim())edit(b);else copyText(b,drafts.get(b)??b.dataset.copy)};
 }
-const motionPref=matchMedia('(prefers-reduced-motion: reduce)'),pause=document.querySelector('#pause');
+const motionPref=matchMedia('(prefers-reduced-motion: reduce)');
 let still=motionPref.matches,busy=false;
 const clamp=x=>Math.min(1,Math.max(0,x));
 function burst(b){
@@ -349,9 +349,9 @@ function setMotion(){
  for(const panel of document.querySelectorAll('.hero,.art'))animateScene(panel,.6)
  for(const icon of document.querySelectorAll('.symbol path'))icon.style.strokeDashoffset='0'
  }
- pause.textContent=still?'▶':'Ⅱ';pause.title=still?'Play animation':'Pause animation';pause.setAttribute('aria-label',pause.title);refresh()
+ refresh()
 }
-pause.onclick=()=>{still=!still;setMotion()};motionPref.onchange=e=>{still=e.matches;setMotion()};
+motionPref.onchange=e=>{still=e.matches;setMotion()};
 window.addEventListener('scroll',refresh,{passive:true});window.addEventListener('resize',refresh);
 new ResizeObserver(refresh).observe(document.body);setMotion();
 </script></body></html>
