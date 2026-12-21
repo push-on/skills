@@ -1,6 +1,6 @@
 # Push On skills
 
-[Editing prompts](https://push-on.github.io/skills/) · [Manual downloads](https://push-on.github.io/skills/downloads.html) · [Download all ten skills](https://push-on.github.io/skills/downloads/skills.zip)
+[Editing prompts](https://push-on.github.io/skills/) · [Skill library](https://push-on.github.io/skills/downloads.html) · [Download all ten skills](https://push-on.github.io/skills/downloads/skills.zip)
 
 - [Edit Video](skills/edit-video) · [Download the complete seven-skill workflow](https://push-on.github.io/skills/downloads/edit-video.zip)
   1. [Rough Cut](skills/edit-rough-cut)
