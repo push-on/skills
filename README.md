@@ -16,7 +16,7 @@
 
 ## Installation
 
-Open [Editing prompts](https://push-on.github.io/skills/) and copy the install prompt into your coding assistant. For direct installation, choose your terminal command there. The [Windows](install.ps1) and [Bash](install.sh) scripts install the seven editing skills, verify the archive checksum and back up earlier versions. They target existing Claude, Codex and Gemini user directories. On a new machine with none of these directories, they create Claude and Codex skill folders. Fonts, applications, media and third-party tools are separate. Restart the assistant after installation.
+Open [Editing prompts](https://push-on.github.io/skills/) and copy the install prompt into your coding assistant. The [Windows](install.ps1) and [Bash](install.sh) scripts install the seven editing skills, verify the archive checksum and back up earlier versions. They target existing Claude, Codex and Gemini user directories. On a new machine with none of these directories, they create Claude and Codex skill folders. Fonts, applications, media and third-party tools are separate. Restart the assistant after installation.
 
 For a full edit, start with **Edit Video** and install all seven folders side by side. Move the retired `video-edit-pipeline` out of your active skills first. Stage downloads are for updating individual folders. External reference packs and boards are excluded.
 
