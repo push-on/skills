@@ -1,6 +1,6 @@
 # Push On skills
 
-[Open the illustrated guide](https://push-on.github.io/skills/) · [Download all ten skills](https://push-on.github.io/skills/downloads/skills.zip)
+[Editing prompts](https://push-on.github.io/skills/) · [Manual downloads](https://push-on.github.io/skills/downloads.html) · [Download all ten skills](https://push-on.github.io/skills/downloads/skills.zip)
 
 - [Edit Video](skills/edit-video) · [Download the complete seven-skill workflow](https://push-on.github.io/skills/downloads/edit-video.zip)
   1. [Rough Cut](skills/edit-rough-cut)
@@ -16,6 +16,8 @@
 
 ## Installation
 
+Open [Editing prompts](https://push-on.github.io/skills/) and copy the install prompt into your coding assistant. For direct installation, choose your terminal command there. The [Windows](install.ps1) and [Bash](install.sh) scripts install the seven editing skills, verify the archive checksum and back up earlier versions. They target existing Claude, Codex and Gemini user directories. On a new machine with none of these directories, they create Claude and Codex skill folders. Fonts, applications, media and third-party tools are separate. Restart the assistant after installation.
+
 For a full edit, start with **Edit Video** and install all seven folders side by side. Move the retired `video-edit-pipeline` out of your active skills first. Stage downloads are for updating individual folders. External reference packs and boards are excluded.
 
 Extract the ZIP and copy each desired folder containing SKILL.md to ~/.codex/skills/ or ~/.claude/skills/. Back up any existing copy first. Restart the assistant and ask it to list the installed skill. Read the individual setup instructions before rendering.
@@ -26,4 +28,4 @@ For external skills, tools and MCP servers, choose **Copy prompt** and paste it 
 
 Only the ten custom skill folders are maintained here. The other tools remain with their authors. This is a public snapshot, with private client notes, media, publisher captures and proprietary fonts excluded. Article Highlights includes source links and shot notes in place of reference images. The HL layout kit uses system type and a generated pattern. Install GSAP separately as described in its tools guide. Supply your own licensed media and confirm usage rights. Project names identify workflow styles and do not imply endorsement.
 
-The site is served from docs. To refresh the ZIP files after editing the public folders, run `python package.py` from the repository root. Review changes before publishing. Keep credentials, client files and external skill folders out of the repository.
+The site is served from docs. To refresh the ZIP files after editing the public folders, run `python package.py` from the repository root. The installers pin the workflow ZIP by commit and SHA-256. When the workflow changes, update both installers and then pin the new installer commit in the homepage. Review changes before publishing. Keep credentials, client files and external skill folders out of the repository.

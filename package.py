@@ -28,5 +28,6 @@ def package(label, folders):
 
 package('skills', names)
 package('edit-video', workflow)
+package('edit-video-only', ['edit-video'])
 for name in names[1:]:
     package(name, [name])
