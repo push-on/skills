@@ -1,11 +1,13 @@
 ---
 name: edit-storyboard
-description: Stage 3 of the editing pipeline. Turns every placement cue that needs a picture into approved GPT Image stills (AI scenes, B-roll stills, chapter devices, diagram scenes, Vox collages, white-minimal objects, cinematic shots), generated as separate layers and textures so the HyperFrames motion stage (2D and three.js) can move them. Use for writing or fixing image prompts, Iman-style or Vox-style designs, "generate the stills for this plan", storyboarding B-roll or motion graphics, building a chapter card system, character-highlight or diagram scenes, and checking generated frames for typos, counts and continuity. Makes still images only. Not for: animating them, chapter-card flips or any motion (edit-motion-graphics); sourcing real footage (edit-broll).
+description: "Stage 3 of the editing pipeline. Turns every placement cue that needs a picture into approved GPT Image stills (AI scenes, B-roll stills, chapter devices, diagram scenes, Vox collages, white-minimal objects, cinematic shots), generated as separate layers and textures so the HyperFrames motion stage (2D and three.js) can move them. Use for writing or fixing image prompts, Iman-style or Vox-style designs, \"generate the stills for this plan\", storyboarding B-roll or motion graphics, building a chapter card system, character-highlight or diagram scenes, and checking generated frames for typos, counts and continuity. Makes still images only. Not for: animating them, chapter-card flips or any motion (edit-motion-graphics); sourcing real footage (edit-broll)."
 ---
 
 # Storyboard with GPT Image
 
-Every cue in `placement.md` marked `still: yes` gets its look approved here, before anyone builds motion. Read [handoff.md](references/handoff.md) for the files.
+Use [Astra audiovisual review](../edit-video/references/astra-review.md) on the spoken line, preceding shot and next action when available. Pick the frame that best conveys the point at the stressed word. Compare at final crop for hierarchy, reading time and continuity. Fix an unclear silhouette, misleading evidence or premature reveal in the source layers before handoff.
+
+Every cue in `placement.md` marked `still: yes` gets a visual check here, before anyone builds motion. Read [handoff.md](references/handoff.md) for the files.
 
 ## Inputs
 
@@ -13,10 +15,9 @@ Every cue in `placement.md` marked `still: yes` gets its look approved here, bef
 - `grade/palette.json` from edit-color-grade: ground, accent, texture.
 - Reference images the user supplies (the strongest input; they carry the style).
 
-## Who generates
+## Build the frames
 
-- **In Astra:** generate with GPT Image directly (quality high, the video's aspect). Attach the references. Save outputs into `storyboard/<cue-id>/`.
-- **In Claude Code:** write the prompts and the reference list into `storyboard.md`. Use a GPT Image tool if one is connected. Otherwise hand the prompts to the user to run in Astra, then pick up the files they drop into `storyboard/<cue-id>/`. Register each candidate in Review Room (`add_image`, same asset id per cue so versions stack).
+Use the available image generation tool for authorized assets and inspect its actual outputs. Keep prompts and references in `storyboard.md`, layers in `storyboard/<cue-id>/` and internal alternatives private. Preserve supplied designs. If generation is unavailable, prepare the affected cue and continue with existing material.
 
 ## Design psychology
 
@@ -36,7 +37,7 @@ Every cue in `placement.md` marked `still: yes` gets its look approved here, bef
 4. **Write the prompt.** Put exact text in quotes and say "the text says…". Give counts. Use one camera sentence. Describe positions in plain corner language. Ban grain ("perfectly clean and sharp, no film grain, no noise") except in the Vox and paper worlds, where grain is the look.
 5. **Generate two options**, pick one, and **lock scene 1's look**. Then roll it across the set by chaining the approved frame as the style reference ("in this exact same style").
 6. **Make the parts.** From each approved comp, generate the `plate`, `hero`, `props` and `texture` layers the motion stage needs ([layered-stills.md](references/layered-stills.md)). Keep headlines and numbers out of the image; they are built live.
-7. **QC every frame** (list below), then mark `approved: yes` in `storyboard.md` with the layer plan and intended camera move.
+7. **QC every frame** against the list below. Record the chosen frame, layer plan, intended move and review state. Only mark user approval when received.
 
 | Cue type | Formula | Read |
 |---|---|---|

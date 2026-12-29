@@ -6,7 +6,7 @@ Build the final audio in Python (`scripts/mix.py`) from separate stems, then mux
 
 ## Voice
 - The dialogue comes from the cut (one continuous track, 100 ms equal-power crossfades; see recipe.md). Light cleanup: high-pass ~80 Hz, gentle de-noise only if needed.
-- **The user may enhance the voice themselves** (e.g. Adobe Enhance or another tool). When the cut changes, export the raw dialogue for the exact current cut (`02 Project files` → hand them the WAV), wait for their enhanced file in `01 Assets/05 Voice Overs`, then re-sync it: cross-correlate against the raw cut, trim the offset (it often comes back ~10 ms late) and confirm 0 ms. Use their file as-is from then on.
+- Preserve the dry cut and use the authorized voice handoff. Continue independent timing and sound work with the dry stem while waiting. Check returned audio against the dry stem at the start, middle and end. Audition the aligned return before switching stems and repeat ducking and master checks.
 - Alternate endings/versions: export a raw dialogue per version. Don't splice their enhanced voice with raw camera audio unless there's no other choice; if you must, EQ- and level-match the raw piece to the enhanced voice on a sentence both contain.
 
 ## Music
@@ -38,8 +38,8 @@ shine         37.20 start -24  # logo resolves
 - Report the measured `I` and `TP` after each mix (e.g. "I=−14.1 LUFS TP=−0.9 dBTP").
 - Mux: `ffmpeg -i picture.mp4 -i mix.wav -map 0:v -map 1:a -c:v copy ... -shortest -movflags +faststart`.
 
-## Checks (you can't listen)
+## Listen and measure the encode
 - Level at every cut join stays at or above room tone (`scripts/analyze_cuts.py`).
 - RMS per 0.1 s around each SFX cue: the cue is audible but under the voice.
 - Ducking: the music's speech band drops while he talks.
-- Ask the user to listen through once on headphones and once on a phone speaker.
+- Audition the mix and compare it to the speech stem near difficult words. Identify untested physical devices separately. Complete all available checks without a routine approval pause.

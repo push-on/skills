@@ -28,7 +28,7 @@ The user may already enhance the voice themselves. Ask before sending anything a
 
 ## Routes
 
-All cloud routes upload the user's voice: **ask first, every project**, name the service and the file, and send only the authorized dialogue (never music, never the picture). Record the actual settings in `project.md`.
+Cloud voice processing needs authorization for the service and exact files. Reuse existing permission within scope. Keep dialogue isolated, record the actual settings and follow the chosen operator workflow. Local library authorization applies separately.
 
 ### Adobe Podcast Enhance (the user runs it)
 
@@ -59,7 +59,7 @@ Add `bandreject=f=50:w=4` (and 100, 150 Hz) for mains hum; use 60 Hz in the Amer
 
 1. **Sync**: cross-correlate the repaired file against the dry stem at the start, middle and end. Trim the offset to 0 ms (±1 ms), and check the middle and end agree (no drift). The Auphonic route already did this through `timeline_path`.
 2. **Length**: same duration as the dry stem to the sample, so the mix lines up with the picture.
-3. **Artifacts**: ask the user to listen on headphones to the loudest line, a quiet line, an `s`-heavy line and a breath. You can't hear: name the times so they can.
+3. **Artifacts** — Compare matched-level dry and processed excerpts of the same loud line, quiet line, sibilants, breath and soft ending. Listen for missing consonants, pumping and metallic tails. Record what was heard and flag any missing audio access. Preserve the dry original.
 4. **Claims**: say what the chain actually did ("Auphonic, hum + noise reduction, −32 dB floor → −62 dB"). Loudness normalization is not noise removal.
 5. Save as `edit/mix/dialogue.wav`, the voice input for `mix.py`. Music, room tone, screen sound and SFX stay separate stems.
 

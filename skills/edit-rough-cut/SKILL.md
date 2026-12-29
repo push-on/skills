@@ -1,6 +1,6 @@
 ---
 name: edit-rough-cut
-description: Stage 1 of the editing pipeline. Builds the story and the cut from raw footage or a transcript using editing psychology (hooks, story order by role, value vs filler, retention shape), then plans where every animation, B-roll, AI scene and caption will go as a placement cue sheet. It plans placements but builds none of them. Use for rough cuts, choosing takes, cutting shorts out of long-form, restructuring a story, "where should animations go", annotating a script with animation boxes, Iman-style or Vox-style planning, and density or retention questions. Hands off to edit-color-grade, edit-storyboard, edit-broll, edit-motion-graphics and edit-sound through placement.md. Not for: the whole edit end to end, review rounds or exports (edit-video); building any graphic (edit-motion-graphics).
+description: "Stage 1 of the editing pipeline. Builds the story and the cut from raw footage or a transcript using editing psychology (hooks, story order by role, value vs filler, retention shape), then plans where every animation, B-roll, AI scene and caption will go as a placement cue sheet. It plans placements but builds none of them. Use for rough cuts, choosing takes, cutting shorts out of long-form, restructuring a story, \"where should animations go\", annotating a script with animation boxes, Iman-style or Vox-style planning, and density or retention questions. Hands off to edit-color-grade, edit-storyboard, edit-broll, edit-motion-graphics and edit-sound through placement.md. Not for: the whole edit end to end, review rounds or exports (edit-video); building any graphic (edit-motion-graphics)."
 ---
 
 # Rough cut and placement plan
@@ -17,9 +17,9 @@ Read [handoff.md](references/handoff.md) once per project. It defines `story.md`
 | Read takes | video-use `takes_packed.md` |
 | Cut | video-use EDL, or [build_edl.py](scripts/build_edl.py) → `edl.json`; cut method in [cut-recipe.md](references/cut-recipe.md); draft with [render_edit.py](scripts/render_edit.py) |
 | Check cuts | [analyze_cuts.py](scripts/analyze_cuts.py) (edges landing mid-speech) |
-| Preview | 1080p dialogue draft in Review Room; `v2 save` after each cut version |
+| Preview | Keep full-edit tests private. For an intended dialogue draft, use Review Room and preserve the previous version. |
 
-**In Claude Code**, run the tools directly. **In Astra**, work from the transcript the user uploads and write `story.md`, `placement.md` and the EDL ranges as text. The user, or a Claude Code session, renders the cut.
+Use [Astra audiovisual review](../edit-video/references/astra-review.md) to compare delivery, breaths, look direction, gestures and screen results across takes. Use word timings for navigation. Listen across each join with handles and inspect its picture continuity. Fix clipped consonants, false starts or unexplained changes of position. Run the available cut tools, render the requested rough cut and verify the resulting EDL against it.
 
 ## Editing psychology (read before touching the transcript)
 
@@ -36,7 +36,7 @@ Read [handoff.md](references/handoff.md) once per project. It defines `story.md`
 
 ## Pick the style first
 
-Ask the user, or infer it from the references they give. It sets the density and the channel mix.
+Use the brief and supplied references. Resolve routine choices independently. It sets the density and the channel mix.
 
 | Style | Read | Density |
 |---|---|---|
@@ -83,7 +83,7 @@ Ask the user, or infer it from the references they give. It sets the density and
 - [ ] Every cue has a job, a channel, a hero and a sync word; every `full` cue names its hero.
 - [ ] Density matches the style; the face still owns most of the runtime.
 - [ ] The chapter device / roadmap and the bookend are defined (long-form and framework videos).
-- [ ] `story.md`, `edl.json` and `placement.md` are written; the draft is in Review Room.
+- [ ] The story, EDL and placement list agree with the reviewed cut. Record remaining playback gaps and any authorized review link.
 
 
 ## Public edition

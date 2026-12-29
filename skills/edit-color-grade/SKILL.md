@@ -1,6 +1,6 @@
 ---
 name: edit-color-grade
-description: Stage 2 of the editing pipeline. Grades the camera footage (log decode, exposure, contrast, skin, shadow tint, LUT built in Python, matching a reference still) and fixes the colour world that every still, graphic and caption will share. Writes palette.json for the storyboard and motion stages. Use for colour grading, LUTs, matching a look or a reference frame, skin tones, "make it look premium", choosing the accent colour or palette of a video, and the emotional grade of AI scenes (warm fantasy vs dark-red reality). Not for: colouring a graphic or caption that is already built (edit-motion-graphics) or a generated still (edit-storyboard).
+description: "Stage 2 of the editing pipeline. Grades the camera footage (log decode, exposure, contrast, skin, shadow tint, LUT built in Python, matching a reference still) and fixes the colour world that every still, graphic and caption will share. Writes palette.json for the storyboard and motion stages. Use for colour grading, LUTs, matching a look or a reference frame, skin tones, \"make it look premium\", choosing the accent colour or palette of a video, and the emotional grade of AI scenes (warm fantasy vs dark-red reality). Not for: colouring a graphic or caption that is already built (edit-motion-graphics) or a generated still (edit-storyboard)."
 ---
 
 # Colour grade and colour world
@@ -23,7 +23,7 @@ Grade the footage first, then fix the palette the rest of the pipeline uses. Gra
 | Apply | edit-motion-graphics `scripts/media.py` bakes the LUT (float chain) into the preview proxies and into graded finals of only the ranges the cut uses; the HyperFrames project reads those through a folder link, never re-grading in the browser |
 | Compare | Review Room `add_image_pair` (reference \| ours) and a 100 % face crop |
 
-**In Claude Code**, run these directly. **In Astra**, describe the grade targets and write the LUT builder script; the user runs it locally.
+Use [Astra audiovisual review](../edit-video/references/astra-review.md) to compare the moving shot and its neighbors at matching times. Look for skin shifts, flicker, clipped highlights, inconsistent screen whites and banding through transitions. Confirm with scopes and source tags. Apply only permitted corrections locally and compare the corrected encode to the source. Honor camera bypass instructions.
 
 ## Colour psychology
 

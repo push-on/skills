@@ -1,6 +1,6 @@
 ---
 name: edit-broll
-description: Stage 4 of the editing pipeline. Fills every placement cue that needs real or generated pictures (proof footage, archive, receipts and documents, montages, screen recordings, lifestyle B-roll, viewer-resonance shots, AI stills used as B-roll), with rights logged in a ledger and each clip cut to its sync word. Use for finding or choosing B-roll, "what should cover this line", sourcing archive or articles, screen recordings, montages, covering jump cuts or filler, B-roll that interacts with on-screen text, and checking licences before delivery. Not for: generating new stills (edit-storyboard); moving or animating clips and text over them (edit-motion-graphics).
+description: "Stage 4 of the editing pipeline. Fills every placement cue that needs real or generated pictures (proof footage, archive, receipts and documents, montages, screen recordings, lifestyle B-roll, viewer-resonance shots, AI stills used as B-roll), with rights logged in a ledger and each clip cut to its sync word. Use for finding or choosing B-roll, \"what should cover this line\", sourcing archive or articles, screen recordings, montages, covering jump cuts or filler, B-roll that interacts with on-screen text, and checking licences before delivery. Not for: generating new stills (edit-storyboard); moving or animating clips and text over them (edit-motion-graphics)."
 ---
 
 # B-roll
@@ -21,9 +21,9 @@ This stage decides which picture covers each `real` and `ai` cue in `placement.m
 | Articles, documents, web pages | article-highlights skill if installed, else a clean Playwright capture or a verified screenshot |
 | Screen recordings | the user's own recordings; for public demo pages a read-only browser capture |
 | Cut and conform | video-use / ffmpeg: CFR working copy, trimmed range, unrelated sound removed |
-| Review | Review Room `add_video` per selection |
+| Review | Inspect selections internally. Use Review Room only for requested previews. |
 
-**In Claude Code**, run searches, downloads and captures directly; never send private scripts or footage to search services. **In Astra**, search and shortlist with links and time ranges; the user downloads, or a Claude Code session does.
+Use [Astra audiovisual review](../edit-video/references/astra-review.md) to compare candidate motion to the spoken claim. Inspect entry, action, result and exit, listening for useful location sound or competing speech. Choose exact in/out points that preserve the proof. Verify the placed crop, privacy and transition on both sides. Keep private scripts and footage out of external searches.
 
 ## B-roll psychology
 

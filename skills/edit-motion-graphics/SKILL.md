@@ -1,6 +1,6 @@
 ---
 name: edit-motion-graphics
-description: Stage 5 of the editing pipeline. Designs and builds every motion graphic, on-screen text, caption and animated scene from the placement plan and approved storyboard. Everything is built in one HyperFrames project that is the whole edit: footage referenced from the cut, 2D motion and text in HTML/SVG with GSAP, house captions, and real 3D with three.js on the same timeline, previewed on graded proxies and rendered once. No CSS fake 3D, no Remotion, no ProRes or transparent intermediates. Holds the animation psychology and every pack style (Iman, Vox, white-minimal, Apple Clean, long-form). Use for "animate this", motion graphics, kinetic text, captions, chapter cards, card flips, roadmap and listicle animations, diagram reveals, notebook devices, collage parallax, how a scene should move, timing and easing, and fixing motion that looks cheap or static. Not for: generating the stills it animates (edit-storyboard), sourcing footage (edit-broll), sound (edit-sound), 9:16 versions or exports (edit-video).
+description: "Stage 5 of video editing. Build or revise motion graphics, animated UI, titles, captions, diagrams, kinetic typography, transitions and 3D scenes from the placement plan. Use for timing, easing, visual hierarchy, masks, and synchronization with narration. Includes the HyperFrames, GSAP and three.js workflow and house styles. Keep existing native projects editable. Use edit-storyboard for still assets, edit-sound for the mix and edit-video for delivery."
 ---
 
 # Motion graphics, text and captions
@@ -31,7 +31,7 @@ Build what `placement.md` planned, in the look `storyboard.md` approved, with th
 - **Graded proxies for preview, graded finals for the render**, made by [media.py](scripts/media.py) into a disposable `edit/cache/` and swapped with `media.py use`.
 - **No CSS 3D.** `perspective`, `rotateX/Y`, `rotate3d`, `preserve-3d` and GSAP `rotationX/Y` are banned; real depth is three.js.
 
-**In Claude Code**, run the scripts, `check`, `snapshot` and renders, and check frames directly. **In Astra**, write the cue modules, `cue-times.js` and commands; the user or a Claude Code session runs them.
+Use [Astra audiovisual review](../edit-video/references/astra-review.md) to locate the spoken cue, first movement, impact, readable hold and exit on the same clock. Inspect consecutive frames at collisions or fast moves. When sound is available, compare the visible action with its syllable and effect. Fix timing or occlusion in the editable layers, regenerate affected cues and retest the encoded sequence.
 
 ## Motion psychology (the short version)
 
@@ -53,7 +53,7 @@ Build what `placement.md` planned, in the look `storyboard.md` approved, with th
 5. **Captions.** Scribe `-s caps` on the current draft, `caps_js.py`, then `Captions.build` in `main.js`: one layer, the house reveal, one accent word per line, in the safe zone and clear of the face.
 6. **Check frames, then draft.** `check` (fix every error), `snapshot` at the entrance peak, the settle and the last frame of each new cue, then a draft render of the whole timeline on proxies.
 7. **Export `cues.json`** with [export_cues.py](scripts/export_cues.py), for edit-sound. Never hand-write it.
-8. **Review.** Register the draft in Review Room (one asset for the mograph pass, versions stacked). Read pins with `get_frame`, fix the cue module, re-render the draft, reply.
+8. **Review.** Inspect the delivered frame rate, title holds, motion and sound cues in context. For an authorized preview use Review Room, read pins with `get_frame`, fix the source and verify the revision before replying.
 9. **Final, once.** After the mix lands: `media.py finals`, `media.py use finals`, `media.py aroll --audio mix`, render at full quality, then `media.py clean` when the export is approved.
 
 ## QC
@@ -66,7 +66,7 @@ Build what `placement.md` planned, in the look `storyboard.md` approved, with th
 - [ ] One HyperFrames project: no per-cue renders, no ProRes or alpha files, no joined segments; `check` passes.
 - [ ] Same motion language across the set; never the same type twice in a row (long-form).
 - [ ] Captions in safe zones (`safe_zone_sheet.py` for 9:16), never on the face.
-- [ ] `cues.json` exported from `cue-times.js`; draft in Review Room; cache cleaned after the final.
+- [ ] `cues.json` matches the final motion clock. Only intended previews reached Review Room. Preserve linked caches and approved versions.
 
 
 ## Public edition

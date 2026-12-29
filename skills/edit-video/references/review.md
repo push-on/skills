@@ -1,5 +1,7 @@
 # Review and narrow corrections
 
+Use [Astra audiovisual review](astra-review.md) on the exact version. Compare the same event before and after each change. Keep full-playback checks distinct from sampled review.
+
 1. Establish the review surface. Distinguish local, development and public rooms. Verify the project, asset, version, library and actual media before changing anything. Check http://127.0.0.1:8765 for the local board. Start the correct installation if stopped. Never replace a running library with the development copy. Follow the installed Review Room AGENTS.md where available.
 2. Read list_comments and replies, including prior resolved context. For visual notes open get_frame and inspect every pin and drawing. For audio, listen through the stated time or range including handles. Record the comment ID, reviewer, source version, affected range and intended change. Map old notes through the edit before applying them to a newer cut. For a hosted board, read that board’s comments. Local and public comments may be independent.
 3. Fix the editable source. A note at one time is local unless explicitly global. “Only around the comment” wins over a pattern elsewhere. Use the shortest clean handles. A general instruction for future work does not authorize revising approved cuts. If timing must change, record the duration delta and remap downstream events. Only propagate to named or explicitly shared variants. Inspect transitions, text, foreground overlap, color and audio continuity before, at and after each change.

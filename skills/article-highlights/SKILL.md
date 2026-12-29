@@ -5,6 +5,8 @@ description: Direct and render brand-aware editorial video inserts from real art
 
 # Article highlights
 
+For video inserts use direct audiovisual review with Astra or the media tools available to you to align the quoted words, stress and highlight. Compare the marked passage to the source and view the actual reveal at delivery size. Fix early spoilers, obscured attribution or unreadable holds, then check the next spoken line. Report the version and ranges seen or heard. Record any unverified playback separately from automated checks.
+
 Work as an editor. Decide what the viewer needs to understand before choosing a graphic. Respect the current client, timeline, approved assets, latest feedback and permissions. A guide or critique request alone leaves the cut unchanged.
 
 ## Choose the visual

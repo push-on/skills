@@ -49,7 +49,7 @@ Tools, transcriber choice and keys: see `setup.md`.
 - Audio level at each cut edge, on the source: it should be at room tone, not mid-speech.
 - On the rendered output: no level dip below room tone and no sample jumps at any cut.
 - Before/after frames at every cut with an eye-line guide: framing alternates and the eyes stay level.
-- Duration of the output matches the cut list. You can't listen, so ask the user to play it through.
+- Match the actual duration to the EDL. Listen to decoded speech across each join and compare eye line, room tone and breath with the uncut handles. Log anything still unheard.
 
 ## Folder use
 - Working files and scripts: `02 Project files` (e.g. `02 Project files/edit`). Final render: `03 Export`.

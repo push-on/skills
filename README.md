@@ -24,6 +24,10 @@ Extract the ZIP and copy each desired folder containing SKILL.md to ~/.codex/ski
 
 For external skills, tools and MCP servers, choose **Copy prompt** and paste it into your coding assistant. Each prompt points to the upstream project or service. Some tools require an account, separate app, subscription or compatible host. The guide itself installs nothing.
 
+## Picture and sound review
+
+The seven editing skills use [one review guide](skills/edit-video/references/astra-review.md) to compare the spoken line, visible action and sound cue at the same moment. With Astra or another compatible assistant, audition authorized music under dialogue and inspect the results after encoding. The optional [local helper](skills/edit-video/scripts/review_window.py) uses Python 3, FFmpeg and ffprobe to extract frames and listening copies. It does not upload media. Sampled checks and complete playback are logged separately.
+
 ## Public editions
 
 Only the ten custom skill folders are maintained here. The other tools remain with their authors. This is a public snapshot, with private client notes, media, publisher captures and proprietary fonts excluded. Article Highlights includes source links and shot notes in place of reference images. The HL layout kit uses system type and a generated pattern. Install GSAP separately as described in its tools guide. Supply your own licensed media and confirm usage rights. Project names identify workflow styles and do not imply endorsement.

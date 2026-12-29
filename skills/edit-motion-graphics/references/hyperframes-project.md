@@ -130,6 +130,6 @@ python $S/caps_js.py "transcripts/draft_v3.deepgram.caps.json" edit
 - A render pre-extracts footage frames with FFmpeg into HyperFrames' cache. For a long video, watch its size with `media.py status` and clear it after the final.
 - A cue that only needs checking is checked with `snapshot`, never rendered on its own.
 
-## Astra and Claude Code
+## Inspect the integrated timeline
 
-**In Claude Code**, run the scripts, `check`, `snapshot` and renders yourself, and register drafts in Review Room. **In Astra**, write the cue modules, `cue-times.js` and commands; the user or a Claude Code session runs them.
+Run the available local build, check, snapshot and render commands. Use [Astra audiovisual review](../../edit-video/references/astra-review.md) on the real result, including audio when present. Compare the motion against its exported event times. Keep tests private.

@@ -130,7 +130,11 @@ Choose the current stage. Replace bracketed details with your project informatio
 
 > Use [approved music] under the voice. Duck it during speech and let it rise in the gaps. Place effects only on motivated moves. Make the riser end on the hit and the impact peak on it. Check speech clarity, peaks and loudness in the encoded draft.
 
-**Check**  Listen through the quietest sentence, busiest transition and closing fade.
+**Check**  Listen to the exact encode at the quietest sentence, busiest transition and closing fade. Record what was heard separately from measurements.
+
+### Review a finished sequence with Astra
+
+> Compare [version and time range] with the equivalent reference moment. Inspect the actual picture and sound with handles. Identify what the viewer would miss and why. For an editing request, fix the cause in the source and recheck the same moment plus adjacent beats. For a critique, give timecoded findings only. Report any parts you could not see or hear.
 
 ## Feedback
 

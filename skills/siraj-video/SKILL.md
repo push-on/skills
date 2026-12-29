@@ -1,9 +1,11 @@
 ---
 name: siraj-video
-description: Edit a Siraj Raval episode from raw presenter footage and a screen recording through a finished YouTube master, using Shah's Meta Muse and Five Claims style. Use for new Siraj edits, Siraj rough cuts, proof-driven B-roll, sponsor demos, sound, HyperFrames and final QC. No previous reference video is required.
+description: "Edit a Siraj Raval episode from raw presenter footage and a screen recording through a finished YouTube master, using Shah's Meta Muse and Five Claims style. Use for new Siraj edits, Siraj rough cuts, proof-driven B-roll, sponsor demos, sound, HyperFrames and final QC. No previous reference video is required."
 ---
 
 # Siraj video editor
+
+Use direct audiovisual review with Astra or the media tools available to you to compare Siraj’s delivery, gesture and on-screen proof. Verify experiments, caveats and sponsor boundaries against the actual takes. Audition eligible library or original cues under a dense technical line and the payoff. Preserve the episode’s sourcing and mix rules. Recheck affected joins and the final encode. Report the version and ranges seen or heard. Record any unverified playback separately from automated checks.
 
 When asked for an episode, actually edit, render, inspect, repair and deliver. A written plan alone is insufficient. This is an agent workflow. The Python helpers cover specific steps. Never run production for a question or skill-maintenance request. Respect the latest scope, new client instructions, local preview rules and privacy. An earlier episode's script, offers, topics and approvals never apply automatically.
 

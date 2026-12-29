@@ -26,6 +26,6 @@ Review each stock candidate visually before use. Prefer specific tactile details
 
 1. Story and timing. Watch from first hook to last CTA. Check the proof, dead time, repeated examples and finish. Give future pacing advice with exact ranges, a reason and a shorter line. Leave approved timing intact unless asked to cut.
 2. Picture. Review actual full-resolution problem areas, eyes and mouth clearance, skin continuity, privacy, caption spelling, screen clarity, vertical safe zones and zoom easing. Compare the opening, middle and end at normal speed.
-3. Mix. Check dialogue isolation, sync, music transitions and motion-linked effects. Measure integrated loudness and true peak after encoding. Record whether the mix was heard or only measured.
+3. Mix. Listen with picture around the hook, quietest words, densest explanation and CTA. Verify dialogue isolation, music transitions and motion-linked effects in each output. Measure integrated loudness and true peak after encoding. Record whether the mix was heard or only measured.
 4. Delivery. Verify source and output dimensions separately. Match approved revision, enhancement, end card, CTA and duration across the review, master and any download. Check specific revised moments. A changed URL or a 4K label alone cannot establish the file's contents.
 

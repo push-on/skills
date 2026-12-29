@@ -5,6 +5,8 @@ description: Build or revise Houlihan Lokey (HL) CEO Interview motion graphics a
 
 # HL OneRail HyperFrames
 
+Use direct audiovisual review with Astra or the media tools available to you on authorized local interview and reference moments. Align the executive’s stressed phrase with the highlight or diagram. Check face clearance, reading time, publication credit and transition back to the interview. Retest changes in the rendered scene without exposing client material. Report the version and ranges seen or heard. Record any unverified playback separately from automated checks.
+
 Public edition. Use the 15 diagram layouts and W18 with your own verified source. Client graphics, captures, and commercial fonts are excluded. Install GSAP 3 per references/tools.md first.
 
 ## Choose the story beat

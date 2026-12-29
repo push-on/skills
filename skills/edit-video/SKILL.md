@@ -1,9 +1,11 @@
 ---
 name: edit-video
-description: Entry point for editing a video in Shah's workflow, and owner of everything around the six stage skills. Use first for "edit this video", a new project, picking up or continuing an existing edit, fixing timecoded review comments, setup and installs, organizing and probing footage, transcripts and takes, Tutorials and Shorts jobs, alternate versions and endings, vertical 9:16 versions, export checks, finals, comparing revisions and the EditPack handover. It routes the creative passes to edit-rough-cut, edit-color-grade, edit-storyboard, edit-broll, edit-motion-graphics and edit-sound; when a request names one of those stages, use that skill instead.
+description: "Start here for full video edits, resumed projects, review feedback, version comparisons, audiovisual QC, tutorials, Shorts, alternate endings, export and handover. Routes the six editing stages, including direct media review with GPT-6.3 Astra when available. For a single-stage request use the relevant editing skill."
 ---
 
 # Video editing with Shah
+
+Own the requested edit through verification. Use the actual takes, feedback and reference clips to identify the viewer’s question and the moment that answers it. Follow [Astra audiovisual review](references/astra-review.md) from intake to encode. Repair weak moments in the editable source and recheck adjacent shots. For each deliverable, separate what was seen, heard and measured from any pending full playback. Keep routine decisions autonomous within the brief.
 
 One editing workflow for new cuts and existing projects. This skill handles intake, review, versions, delivery and handover. Each creative pass is its own stage skill, sharing one set of handoff files (`references/handoff.md` in every stage). The current request decides where to start and stop. Keep durable client material in the project. The rules here govern older examples and defaults in supporting files.
 

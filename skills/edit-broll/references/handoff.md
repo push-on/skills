@@ -72,4 +72,6 @@ Motion is never rendered in pieces: no per-cue clips, no ProRes or alpha interme
 
 ## Review
 
-Every preview the user sees goes through Review Room (`add_video`, `add_image`, `add_image_pair`, `add_audio`). Reuse the same project and asset id for each revision, and record the version link in `project.md`. When the agent is Astra and cannot reach Review Room, it hands the file to the user and notes that in `project.md`.
+Every preview the user sees goes through Review Room (`add_video`, `add_image`, `add_image_pair`, `add_audio`). Reuse the same project and asset id for each revision, and record the version link in `project.md`. Keep internal tests private. If Review Room is unavailable, keep the file in place, record the blocker and preserve the selected review library.
+
+For each affected range record the cut or encode ID, output timecodes, observations from actual frames and sound, measurements, correction and recheck. Mark missing modalities or full playback as pending when required. Use [Astra audiovisual review](../../edit-video/references/astra-review.md) for local inspection. Carry time changes forward to captions, movement and sound.
