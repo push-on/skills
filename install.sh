@@ -4,9 +4,9 @@ base="${SKILLS_HOME:-$HOME}"
 tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
 names=(edit-video edit-rough-cut edit-color-grade edit-storyboard edit-broll edit-motion-graphics edit-sound)
-curl -fsSL https://raw.githubusercontent.com/push-on/skills/6105e4dad93481c52ddb2f5a00c89f2bd6d37d3e/docs/downloads/edit-video.zip -o "$tmp/workflow.zip"
+curl -fsSL https://raw.githubusercontent.com/push-on/skills/d1d773e2f9660e65c298f7de3603660faf4e863c/docs/downloads/edit-video.zip -o "$tmp/workflow.zip"
 if command -v sha256sum >/dev/null; then hash=$(sha256sum "$tmp/workflow.zip"); else hash=$(shasum -a 256 "$tmp/workflow.zip"); fi
-[[ "${hash%% *}" == e8503bfce3f6cd976bddf6dcbd7ae45a4eec9169fe2040df9931364a7a431cc3 ]] || { echo 'Unexpected download. Nothing installed.' >&2; exit 1; }
+[[ "${hash%% *}" == 2723b274c7e39b91f91141e47d6149d6e73bfaa4928359319e6c7d9e48122b10 ]] || { echo 'Unexpected download. Nothing installed.' >&2; exit 1; }
 if command -v unzip >/dev/null; then unzip -q "$tmp/workflow.zip" -d "$tmp"
 elif command -v python3 >/dev/null; then python3 -m zipfile -e "$tmp/workflow.zip" "$tmp"
 else echo 'Install unzip or Python 3 first.' >&2; exit 1; fi

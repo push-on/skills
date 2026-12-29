@@ -7,8 +7,8 @@ $null = New-Item -ItemType Directory -Path $tmp
 $names = 'edit-video','edit-rough-cut','edit-color-grade','edit-storyboard','edit-broll','edit-motion-graphics','edit-sound'
 try {
     $zip = Join-Path $tmp 'workflow.zip'
-    Invoke-WebRequest -UseBasicParsing -Uri 'https://raw.githubusercontent.com/push-on/skills/6105e4dad93481c52ddb2f5a00c89f2bd6d37d3e/docs/downloads/edit-video.zip' -OutFile $zip
-    if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne 'e8503bfce3f6cd976bddf6dcbd7ae45a4eec9169fe2040df9931364a7a431cc3') { throw 'Unexpected download. Nothing installed.' }
+    Invoke-WebRequest -UseBasicParsing -Uri 'https://raw.githubusercontent.com/push-on/skills/d1d773e2f9660e65c298f7de3603660faf4e863c/docs/downloads/edit-video.zip' -OutFile $zip
+    if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne '2723b274c7e39b91f91141e47d6149d6e73bfaa4928359319e6c7d9e48122b10') { throw 'Unexpected download. Nothing installed.' }
     Expand-Archive -LiteralPath $zip -DestinationPath $tmp -Force
     foreach ($name in $names) {
         if (!(Test-Path -LiteralPath (Join-Path $tmp "$name/SKILL.md"))) { throw "Missing $name" }
