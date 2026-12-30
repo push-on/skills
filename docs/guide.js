@@ -23,6 +23,81 @@
     });
   }
   closeOnBackdrop(dialog);
+  // Only the real Copy buttons access the clipboard. The demo draws a sample chat.
+  const art = (path, fill='none') => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="${fill}" stroke="currentColor" stroke-width="2"><path d="${path}"/></svg>`;
+  const check = art('M4 12l5 5L20 6');
+  const pointer = touch
+    ? art('M9 12V4a2 2 0 0 1 4 0v6c1-2 4-1 4 1 2-1 4 0 4 2v4l-3 5H9l-6-8q-1-4 3-2l3 3Z','#fff')
+    : art('M3 2l18 11-8 1-4 8Z','#fff');
+  const symbols = [
+    art('M6 15H3V3h12v3M9 9h12v12H9z'),
+    art('M8 5H4v17h16V5h-4M8 11h8m-8 5h6M8 2h8v5H8z'),
+    art('M2 10 22 2l-7 20-4-9-9-3Zm9 3L22 2')
+  ];
+
+  function tutorial(host, first) {
+    const names = ['Copy','Paste','Send'];
+    const tips = ['Choose Copy on Setup instructions.', 'Open Claude Code or Codex. '+paste, 'Press Send in your chat.'];
+    const keys = touch ? '<b>Hold</b> &rarr; <kbd>Paste</kbd>' :
+      `<kbd>${modifier}</kbd> + <kbd>V</kbd>`;
+    const stages = [
+      `<div class="sample-card">
+        <div class="sample-title">${art('M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5')}Setup instructions</div>
+        <div class="sample-actions"><span>${art('M2 5q5-3 10 0 5-3 10 0v15q-5-3-10 0-5-3-10 0ZM12 5v15')}Read</span>
+          <span class="sample-copy"><i>${symbols[0]}Copy</i><i>${check}Copied!</i><em>${pointer}</em></span></div>
+      </div>`,
+      `<div class="shortcut">${keys}</div>
+       <div class="message"><div class="insertion"></div><div class="sample-lines"></div><em>${pointer}</em><span class="send-arrow">${art('M12 20V4m-7 7 7-7 7 7')}</span></div>`,
+      `<div class="sent-sample">${check}<div class="sample-lines"></div></div>
+       <div class="message"><div class="sample-lines"></div>
+       <span class="send-arrow">${art('M12 20V4m-7 7 7-7 7 7')}<em>${pointer}</em></span></div>`
+    ];
+    host.innerHTML = `<div class="demo-visual" aria-hidden="true"></div>
+      <div class="demo-bar" role="group" aria-label="Tutorial steps">
+      ${names.map((name,i) => i < first ? '' : `<button type="button" data-step="${i}" aria-label="${name} demo">${symbols[i]}${name}</button>`).join('')}
+      <button type="button" class="playback"></button></div>
+      <span class="sr-only" role="status"></span>`;
+    host.classList.toggle('touch-demo',touch);
+    const visual = host.querySelector('.demo-visual');
+    const toggle = host.querySelector('.playback');
+    const tabs = [...host.querySelectorAll('[data-step]')];
+    let step, paused, finished;
+    function controls() {
+      const replay = finished;
+      toggle.setAttribute('aria-label',replay ? 'Replay tutorial' : paused ? 'Play tutorial' : 'Pause tutorial');
+      toggle.innerHTML = replay ? art('M3 11a9 9 0 1 1 2 7M3 4v7h7') :
+        paused ? art('M6 3v18l14-9Z','currentColor') : art('M8 5v14m8-14v14');
+      toggle.hidden = still;
+      host.classList.toggle('paused',paused);
+    }
+    function show(i) {
+      step = i;
+      finished = false;
+      paused = still;
+      host.dataset.scene = names[i];
+      host.style.setProperty('--duration',i===1?'4.6s':'3.4s');
+      tabs.forEach(tab => tab.setAttribute('aria-current',Number(tab.dataset.step)===step?'step':'false'));
+      visual.innerHTML = `<div class="demo-window"><div class="window-title">
+          <span></span>${i===0?'Push On':'Claude Code or Codex'}</div>
+          <div class="demo-body">${stages[i]}</div></div><div class="demo-time"></div>`;
+      host.querySelector('[role=status]').textContent = tips[i];
+      controls();
+    }
+    visual.addEventListener('animationend', e => {
+      if (e.animationName !== 'guide-time' || !host.isConnected) return;
+      if (step<2) show(step+1);
+      else { finished = true; controls(); }
+    });
+    toggle.onclick = () => {
+      if (finished) return show(first);
+      paused = !paused;
+      controls();
+    };
+    tabs.forEach(tab => tab.onclick = () => show(Number(tab.dataset.step)));
+    motionPref.addEventListener('change',() => { if (host.isConnected) show(step ?? first); });
+    return () => show(first);
+  }
+
   const help = document.querySelector('.help');
   if (help) {
     const walk = document.createElement('dialog');
@@ -30,17 +105,14 @@
     walk.setAttribute('aria-labelledby','how-title');
     walk.innerHTML = `<div class="dialog-top"><h2 id="how-title">How to use a prompt</h2>
       <button class="close" aria-label="Close help">&times;</button></div>
-      <ol><li><strong>Copy the instructions</strong><p>Find Setup instructions and choose Copy. Already set up? Copy the task you want.</p></li>
-      <li><strong>Paste in your chat</strong><p>Open Claude Code or Codex. ${paste}</p></li>
-      <li><strong>Press Send</strong><p>Wait for the reply. When setup is done, come back and copy Project setup for your video.</p></li></ol>
-      <a href="#setup">Go to setup instructions</a>`;
-    const icons = document.querySelectorAll('.flow span svg');
-    walk.querySelectorAll('li').forEach((li,i) => li.prepend(icons[i].cloneNode(true)));
+      <div class="demo"></div><a href="#setup">Go to setup instructions</a>`;
+    const start = tutorial(walk.querySelector('.demo'),0);
     document.body.append(walk);
     closeOnBackdrop(walk);
-    help.onclick = () => walk.showModal();
+    help.onclick = () => { walk.showModal(); start(); };
     walk.querySelector('a').onclick = () => walk.close();
   }
+
 
   // The same instructions are available on touch through the walkthrough and copy feedback.
   const tip = document.createElement('div');
@@ -97,8 +169,9 @@
   }
   const coach = document.createElement('div');
   coach.className = 'coach';
-  coach.innerHTML = `<svg class="success" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path pathLength="1" d="m4 12 5 5L20 6"/></svg>
-    <div><strong></strong><p></p></div><button aria-label="Dismiss instructions">&times;</button>`;
+  coach.innerHTML = `<div class="coach-top">${check}<strong></strong>
+    <button aria-label="Dismiss instructions">&times;</button></div><div class="demo"></div>`;
+  const playNext = tutorial(coach.querySelector('.demo'),1);
   coach.querySelector('button').onclick = () => {
     coach.remove();
     lastCopied?.focus({preventScroll:true});
@@ -132,10 +205,10 @@
       'Go to your chat in Claude Code or Codex.';
     const instructions = next+' '+paste+' Press Send.';
     coach.querySelector('strong').textContent = title;
-    coach.querySelector('p').textContent = instructions;
     status.textContent = title+' '+instructions;
     const before = row.getBoundingClientRect().top;
     row.after(coach);
+    playNext();
     const shift = row.getBoundingClientRect().top-before;
     if(shift) window.scrollBy({top:shift,behavior:'instant'});
     if(!still) burst(source);
