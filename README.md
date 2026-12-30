@@ -16,7 +16,7 @@
 
 ## Installation
 
-Open [Editing prompts](https://push-on.github.io/skills/). Click **Copy setup instructions**, paste into Claude Code or Codex and press Send.
+Open [Editing prompts](https://push-on.github.io/skills/). Find **Setup instructions** and click **Copy**, paste into Claude Code or Codex and press Send.
 
 In Claude Code, the main setup prompt asks Claude to save a short reply preference for all your projects. It uses your personal CLAUDE.md. To undo this, ask Claude to remove only the section between the push-on:plain-replies markers, including the markers. The website itself cannot change your files. All other prompts use the same style for the current chat without saving it. Required permissions still apply.
 

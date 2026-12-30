@@ -16,9 +16,9 @@
     background: #28375d;
     color: #d4deff;
   }
-  .copy, .download, nav [aria-pressed=true], #toast { color: var(--outline); }
+  .copy, .download, nav [aria-pressed=true] { color: var(--outline); }
   .copy:hover, .download:hover, nav [aria-pressed=true]:hover { color: var(--outline); }
-  .install .copy, .primary { --ink: var(--outline); }
+  .primary { --ink: var(--outline); }
   dialog { background: #202739; }
   dialog::backdrop { background: #050815b8; }
   nav label, .composer { background: var(--paper); border-color: #687694; }
