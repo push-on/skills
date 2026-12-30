@@ -1,0 +1,28 @@
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #101421;
+    --ink: #f3f5ff;
+    --blue: #adc1ff;
+    --outline: #19223a;
+  }
+  article { background: color-mix(in srgb, var(--c) 8%, #191f30); }
+  .scene { background: color-mix(in srgb, var(--c) 19%, var(--paper)); }
+  .symbol, .art, .hero { color: var(--outline); --ink: var(--outline); }
+  .text p, .reset { color: #c5cde0; }
+  h3 b { color: var(--gold); }
+  .read, .close { background: #30394f; box-shadow: inset 0 0 0 1px #64718c; }
+  a:hover, button:hover, summary:hover, .read:hover, .pages [aria-current] {
+    background: #28375d;
+    color: #d4deff;
+  }
+  .copy, .download, nav [aria-pressed=true], #toast { color: var(--outline); }
+  .copy:hover, .download:hover, nav [aria-pressed=true]:hover { color: var(--outline); }
+  .install .copy, .primary { --ink: var(--outline); }
+  dialog { background: #202739; }
+  dialog::backdrop { background: #050815b8; }
+  nav label, .composer { background: var(--paper); border-color: #687694; }
+  nav input { background: transparent; }
+  nav input::placeholder { color: #b3bdd4; }
+  textarea { scrollbar-color: #687694 transparent; }
+}
